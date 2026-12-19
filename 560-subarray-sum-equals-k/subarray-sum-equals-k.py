@@ -5,12 +5,8 @@ class Solution(object):
         count=0
         for i in range(len(nums)):
             sum+=nums[i]
-            reguired=sum-k
-            if reguired in mp:
-                count+=mp[reguired]
-            if sum in mp:
-                mp[sum]+=1
-            else:
-                mp[sum]=1
+            remove=sum-k
+            count+=mp.get(remove,0)
+            mp[sum]=mp.get(sum,0)+1
         return count
         
